@@ -1,5 +1,13 @@
 import './bootstrap';
 
+document.addEventListener('click', (event) => {
+    const dismissButton = event.target.closest('[data-dismiss-alert]');
+
+    if (dismissButton) {
+        dismissButton.closest('[data-dismissible-alert]')?.remove();
+    }
+});
+
 if (document.querySelector('[data-farm-map], [data-order-delivery-map], [data-seller-location-form], [data-rider-share-map], [data-copy-value]')) {
     import('./maps');
 }

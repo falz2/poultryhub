@@ -1,9 +1,9 @@
 <x-guest-layout>
-    <div class="min-h-screen bg-[#FDF6E3] px-4 py-8 sm:px-6">
+    <div class="min-h-screen bg-[#F7F5EE] px-4 py-8 sm:px-6">
         <header class="mx-auto flex max-w-4xl items-center justify-between gap-4">
             <a href="{{ route('login') }}" class="flex items-center gap-3">
                 <img src="{{ asset('images/poultryhub-logo.svg') }}" alt="" class="h-11 w-11 rounded-xl">
-                <span class="font-extrabold text-[#315D3E]">PoultryHub</span>
+                <span class="font-serif font-bold text-[#2E5329]">PoultryHub</span>
             </a>
             <a href="{{ route('register') }}" class="text-sm font-extrabold text-[#315D3E] hover:underline">Create an account</a>
         </header>

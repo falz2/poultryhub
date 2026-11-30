@@ -10,7 +10,7 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -18,13 +18,13 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="guest-page bg-[#FDF6E3] font-sans text-[#34362f] antialiased">
+    <body class="guest-page bg-[#F7F5EE] font-sans text-[#1C241E] antialiased">
         <div>
             {{ $slot }}
         </div>
 
-        <footer class="border-t border-[#e8dfcf] bg-[#FDF6E3] px-4 py-5 text-center text-xs text-[#68695f]">
-            <a href="{{ route('policy.show') }}" class="font-bold text-[#315D3E] hover:underline">Privacy Policy</a>
+        <footer class="border-t border-[#E5E2D9] bg-[#F7F5EE] px-4 py-5 text-center text-xs text-[#5C665E]">
+            <a href="{{ route('policy.show') }}" class="font-bold text-[#2E5329] hover:underline">Privacy Policy</a>
         </footer>
 
         @livewireScripts
