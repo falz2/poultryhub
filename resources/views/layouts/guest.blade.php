@@ -23,6 +23,10 @@
             {{ $slot }}
         </div>
 
+        <footer class="border-t border-[#e8dfcf] bg-[#FDF6E3] px-4 py-5 text-center text-xs text-[#68695f]">
+            <a href="{{ route('policy.show') }}" class="font-bold text-[#315D3E] hover:underline">Privacy Policy</a>
+        </footer>
+
         @livewireScripts
     </body>
 </html>

@@ -109,7 +109,10 @@
             <footer class="mt-12 border-t border-[#e8dfcf] pt-5 text-xs text-[#68695f]">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <span>© {{ now()->format('Y') }} PoultryHub</span>
-                    <span>Connecting poultry farmers, feed suppliers and consumers across Uganda</span>
+                    <span class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                        <a href="{{ route('policy.show') }}" class="font-bold text-[#315D3E] hover:underline">Privacy Policy</a>
+                        <span>Connecting poultry farmers, feed suppliers and consumers across Uganda</span>
+                    </span>
                 </div>
 
             </footer>

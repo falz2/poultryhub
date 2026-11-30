@@ -15,10 +15,15 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SellerDashboardController;
 use App\Http\Controllers\SellerLocationController;
 use App\Http\Controllers\SellerProductController;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 Route::redirect('/', '/dashboard');
 Route::view('/farmfresh-demo', 'farmfresh-demo')->name('farmfresh.demo');
+Route::get('/privacy-policy', fn () => view('policy', [
+    'policy' => Str::markdown(File::get(resource_path('markdown/policy.md'))),
+]))->name('policy.show');
 Route::get('/delivery-share', [DeliveryShareController::class, 'showPublic'])->name('delivery-share.show');
 Route::post('/delivery-share/location', [DeliveryShareController::class, 'updateOrPoll'])
     ->middleware('throttle:30,1')

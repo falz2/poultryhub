@@ -1,13 +1,18 @@
 <x-guest-layout>
-    <div class="pt-4 bg-gray-100">
-        <div class="min-h-screen flex flex-col items-center pt-6 sm:pt-0">
-            <div>
-                <x-authentication-card-logo />
-            </div>
-
-            <div class="w-full sm:max-w-2xl mt-6 p-6 bg-white shadow-md overflow-hidden sm:rounded-lg prose">
-                {!! $policy !!}
-            </div>
-        </div>
+    <div class="min-h-screen bg-[#FDF6E3] px-4 py-8 sm:px-6">
+        <header class="mx-auto flex max-w-4xl items-center justify-between gap-4">
+            <a href="{{ route('login') }}" class="flex items-center gap-3">
+                <img src="{{ asset('images/poultryhub-logo.svg') }}" alt="" class="h-11 w-11 rounded-xl">
+                <span class="font-extrabold text-[#315D3E]">PoultryHub</span>
+            </a>
+            <a href="{{ route('register') }}" class="text-sm font-extrabold text-[#315D3E] hover:underline">Create an account</a>
+        </header>
+        <main class="mx-auto mt-8 max-w-4xl">
+            <section class="rounded-2xl border border-[#e8dfcf] bg-white p-6 shadow-[0_8px_28px_rgba(91,74,50,0.07)] sm:p-10">
+                <div class="prose max-w-none prose-headings:font-extrabold prose-headings:text-[#2B2B2B] prose-a:text-[#315D3E] prose-strong:text-[#2B2B2B]">
+                    {!! $policy !!}
+                </div>
+            </section>
+        </main>
     </div>
 </x-guest-layout>

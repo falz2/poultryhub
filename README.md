@@ -34,6 +34,7 @@ shillings (**UGX**). The application does not convert currencies.
 - Gives administrators platform statistics, a searchable user directory, and
   tools to pause or restore marketplace visibility. Administrator pauses cannot
   be overridden by sellers changing their own listing status.
+- Publishes a privacy policy describing account, order, and location data use.
 
 Checkout records an order in PoultryHub; it does **not** charge a payment
 method or connect to a payment gateway. Scheduled recurring orders also require
@@ -250,6 +251,7 @@ administration pages.
 | Route | Purpose | Access |
 |---|---|---|
 | `/dashboard` | Send the signed-in user to their workspace | Signed-in |
+| `/privacy-policy` | Read how PoultryHub handles account, order, and location information | Public |
 | `/marketplace` | Browse, search, and filter listings | Signed-in |
 | `/marketplace/map` | View opt-in public farm/supplier pins | Signed-in |
 | `/marketplace/{product}` | View a product | Signed-in |

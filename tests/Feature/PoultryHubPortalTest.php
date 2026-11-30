@@ -22,12 +22,17 @@ class PoultryHubPortalTest extends TestCase
         $this->get('/')->assertRedirect('/dashboard');
         $this->get('/dashboard')->assertRedirect('/login');
         $this->get('/marketplace')->assertRedirect('/login');
+        $this->get('/privacy-policy')
+            ->assertOk()
+            ->assertSee('PoultryHub Privacy Policy')
+            ->assertSee('Location choices and retention');
         $this->get('/login')->assertOk()->assertSee('Welcome back');
         $this->get('/register')
             ->assertOk()
             ->assertSee('Farmer')
             ->assertSee('Feed supplier')
-            ->assertSee('Consumer');
+            ->assertSee('Consumer')
+            ->assertSee('Privacy Policy');
     }
 
     public function test_dashboard_redirects_users_to_their_role_workspace(): void
