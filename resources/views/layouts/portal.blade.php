@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#FDF6E3">
     <title>@yield('page-title', 'PoultryHub') · PoultryHub</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/poultryhub-logo.jpg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/poultryhub-logo.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
                 <a href="{{ route('marketplace.index') }}" class="flex min-w-0 items-center gap-3">
-                    <img src="{{ asset('images/poultryhub-logo.jpg') }}" alt="" class="h-10 w-9 shrink-0 rounded-lg object-contain">
+                    <img src="{{ asset('images/poultryhub-logo.svg') }}" alt="" class="h-10 w-10 shrink-0 rounded-xl object-contain">
                     <span class="min-w-0">
                         <span class="block truncate text-sm font-extrabold leading-tight text-[#34362f]">PoultryHub</span>
                         <span class="hidden text-[11px] text-slate-500 sm:block">A better poultry marketplace</span>
@@ -70,7 +70,9 @@
             @elseif ($role === 'admin')
                 <p class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Administration</p>
                 <nav class="flex flex-col gap-1" aria-label="Main navigation">
-                    <a href="{{ route('admin.dashboard') }}" class="mobile-nav-link {{ request()->routeIs('admin.dashboard') ? 'bg-[#EAF2E6] text-[#315D3E]' : '' }}">📊 Platform overview</a>
+                    <a href="{{ route('admin.dashboard') }}" class="mobile-nav-link {{ request()->routeIs('admin.dashboard') ? 'bg-[#EAF2E6] text-[#315D3E]' : '' }}">Platform overview</a>
+                    <a href="{{ route('admin.users') }}" class="mobile-nav-link {{ request()->routeIs('admin.users') ? 'bg-[#EAF2E6] text-[#315D3E]' : '' }}">User directory</a>
+                    <a href="{{ route('admin.products') }}" class="mobile-nav-link {{ request()->routeIs('admin.products*') ? 'bg-[#EAF2E6] text-[#315D3E]' : '' }}">Listing review</a>
                     <a href="{{ route('marketplace.index') }}" class="mobile-nav-link">🛒 Marketplace</a>
                     <a href="{{ route('marketplace.map') }}" class="mobile-nav-link">🗺️ Farm map</a>
                 </nav>
@@ -120,6 +122,10 @@
                 <a href="{{ route('seller.dashboard') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">⌂</span>Home</a>
                 <a href="{{ route('seller.products.index') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">▦</span>Products</a>
                 <a href="{{ route('marketplace.map') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">🗺️</span>Map</a>
+            @elseif ($role === 'admin')
+                <a href="{{ route('admin.dashboard') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">⌂</span>Overview</a>
+                <a href="{{ route('admin.users') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">◎</span>Users</a>
+                <a href="{{ route('admin.products') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">▦</span>Listings</a>
             @else
                 <a href="{{ route('marketplace.index') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">⌂</span>Browse</a>
                 <a href="{{ route('orders.index') }}" class="flex min-h-12 flex-col items-center justify-center rounded-xl text-[10px] font-extrabold text-[#575346]"><span aria-hidden="true">▣</span>Orders</a>

@@ -21,6 +21,7 @@ class RecurringOrderController extends Controller
             'products' => Product::query()
                 ->where('category', 'feed')
                 ->where('status', 'active')
+                ->where('admin_approved', true)
                 ->where('quantity', '>', 0)
                 ->where(fn ($query) => $query->whereNull('expires_at')->orWhereDate('expires_at', '>=', today()))
                 ->whereHas('seller', fn ($query) => $query->role('supplier'))
@@ -41,7 +42,7 @@ class RecurringOrderController extends Controller
             'next_run_at' => ['required', 'date', 'after_or_equal:tomorrow'],
         ]);
         $product = Product::query()->with('seller')->findOrFail($data['product_id']);
-        abort_unless($product->seller?->isSupplier() && $product->status === 'active' && ! $product->expires_at?->lt(today()), 422);
+        abort_unless($product->seller?->isSupplier() && $product->status === 'active' && $product->admin_approved && ! $product->expires_at?->lt(today()), 422);
 
         if ($request->user()->recurringOrders()->where('product_id', $product->id)->where('status', 'active')->exists()) {
             return back()->withErrors(['product_id' => 'You already have an active recurring order for this product.'])->withInput();

@@ -25,7 +25,7 @@ class CartController extends Controller
         $removedCount = 0;
         foreach ($cart as $id => $quantity) {
             $product = $products->get($id);
-            if (! $product || $product->status !== 'active' || $product->quantity === 0 || $product->isExpired()) {
+            if (! $product || $product->status !== 'active' || ! $product->admin_approved || $product->quantity === 0 || $product->isExpired()) {
                 unset($cart[$id]);
                 $removedCount++;
             }
@@ -61,7 +61,7 @@ class CartController extends Controller
         $cart = $request->session()->get('cart', []);
         $quantity = (int) ($cart[$product->id] ?? 0) + $data['quantity'];
 
-        if ($product->status !== 'active' || $product->isExpired() || $quantity > $product->quantity) {
+        if ($product->status !== 'active' || ! $product->admin_approved || $product->isExpired() || $quantity > $product->quantity) {
             return back()->with('error', 'The requested quantity is not available.');
         }
 
@@ -75,7 +75,7 @@ class CartController extends Controller
     {
         $data = $request->validate(['quantity' => ['required', 'integer', 'min:1']]);
 
-        if ($product->status !== 'active' || $product->isExpired() || $data['quantity'] > $product->quantity) {
+        if ($product->status !== 'active' || ! $product->admin_approved || $product->isExpired() || $data['quantity'] > $product->quantity) {
             return back()->with('error', 'The requested quantity is not available.');
         }
 
@@ -128,7 +128,7 @@ class CartController extends Controller
 
             foreach ($cart as $productId => $quantity) {
                 $product = $products->get($productId);
-                if ($product->status !== 'active' || $product->isExpired() || $quantity < 1 || $quantity > $product->quantity) {
+                if ($product->status !== 'active' || ! $product->admin_approved || $product->isExpired() || $quantity < 1 || $quantity > $product->quantity) {
                     throw ValidationException::withMessages(['cart' => 'Stock changed for '.$product->name.'. Please review your cart.']);
                 }
             }

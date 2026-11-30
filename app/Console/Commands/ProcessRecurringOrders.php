@@ -43,7 +43,7 @@ class ProcessRecurringOrders extends Command
                 }
 
                 $nextRun = $this->nextRun($schedule);
-                if ($product->status !== 'active' || $product->quantity < $schedule->quantity || $product->expires_at?->lt(today())) {
+                if ($product->status !== 'active' || ! $product->admin_approved || $product->quantity < $schedule->quantity || $product->expires_at?->lt(today())) {
                     $buyer->notify(new MarketplaceAlert(
                         'Scheduled order could not be placed',
                         $product->name.' is unavailable or has insufficient stock. Your next scheduled order is '.$nextRun->format('M j, Y').'.',

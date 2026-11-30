@@ -19,9 +19,10 @@ class SellerProductController extends Controller
         return view('seller.products.index', [
             'role' => $request->user()->getRoleNames()->first(),
             'products' => $products,
-            'lowStockCount' => $request->user()->products()->where('status', 'active')->whereColumn('quantity', '<=', 'low_stock_threshold')->count(),
+            'lowStockCount' => $request->user()->products()->where('status', 'active')->where('admin_approved', true)->whereColumn('quantity', '<=', 'low_stock_threshold')->count(),
             'expiringProducts' => $request->user()->products()
                 ->where('status', 'active')
+                ->where('admin_approved', true)
                 ->whereNotNull('expires_at')
                 ->whereDate('expires_at', '<=', today()->addDays(30))
                 ->orderBy('expires_at')

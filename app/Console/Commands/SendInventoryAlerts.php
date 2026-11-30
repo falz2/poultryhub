@@ -17,6 +17,7 @@ class SendInventoryAlerts extends Command
         Product::query()
             ->with('seller')
             ->where('status', 'active')
+            ->where('admin_approved', true)
             ->where(function ($query): void {
                 $query->whereColumn('quantity', '<=', 'low_stock_threshold')
                     ->orWhere(function ($expiryQuery): void {

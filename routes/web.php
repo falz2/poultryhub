@@ -77,7 +77,10 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session')])->group(fun
         Route::delete('/seller/orders/{order}/delivery-share', [DeliveryShareController::class, 'revoke'])->name('seller.orders.delivery-share.revoke');
     });
 
-    Route::get('/admin', [AdminDashboardController::class, 'index'])
-        ->middleware('role:admin')
-        ->name('admin.dashboard');
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/users', [AdminDashboardController::class, 'users'])->name('users');
+        Route::get('/products', [AdminDashboardController::class, 'products'])->name('products');
+        Route::patch('/products/{product}/status', [AdminDashboardController::class, 'updateProductStatus'])->name('products.status');
+    });
 });

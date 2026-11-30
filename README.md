@@ -4,7 +4,8 @@ PoultryHub is a mobile-friendly poultry marketplace for Uganda. It brings
 smallholder farmers, poultry-feed suppliers, and consumers together in one
 role-based web application. Farmers and suppliers publish products and manage
 stock; consumers compare listings, place orders, and follow order status; an
-administrator can review high-level marketplace activity.
+administrator can monitor platform activity, review accounts, and moderate
+marketplace listings.
 
 All live marketplace prices and order totals are stored as whole Ugandan
 shillings (**UGX**). The application does not convert currencies.
@@ -30,7 +31,9 @@ shillings (**UGX**). The application does not convert currencies.
   management, and filtered sales analytics.
 - Lets consumers schedule weekly or monthly supplier-feed orders. Due schedules
   create ordinary pending orders after a stock check.
-- Gives administrators a platform summary and recent marketplace orders.
+- Gives administrators platform statistics, a searchable user directory, and
+  tools to pause or restore marketplace visibility. Administrator pauses cannot
+  be overridden by sellers changing their own listing status.
 
 Checkout records an order in PoultryHub; it does **not** charge a payment
 method or connect to a payment gateway. Scheduled recurring orders also require
@@ -45,7 +48,7 @@ or GPS hardware integration is connected.
 | Farmer | Create, edit, activate, deactivate, and remove poultry and feed listings; manage prices, stock alerts, expiry dates, and an opt-in public map pin; review incoming orders, delivery steps, messages, and analytics |
 | Supplier | Create and manage feed listings; manage stock alerts, expiry dates, and an opt-in public map pin; review incoming orders, delivery steps, messages, and analytics |
 | Consumer | Browse and search products; view opted-in farm pins; manage a session cart and saved addresses; check out, view delivery progress, message sellers, review completed purchases, schedule recurring supplier orders, and cancel a pending order |
-| Admin | View platform counts and recent marketplace orders |
+| Admin | View platform and order activity, search account roles, and pause or restore marketplace listing visibility |
 
 Public registration allows **farmer**, **supplier**, or **consumer** accounts.
 Administrator access is reserved for trusted account setup. Seller management
@@ -261,7 +264,9 @@ administration pages.
 | `/seller/products` | Manage the seller's listings | Farmer or supplier |
 | `/seller/orders` | View and update the seller's orders | Farmer or supplier |
 | `/seller/analytics` | View seller performance | Farmer or supplier |
-| `/admin` | View marketplace summary | Admin |
+| `/admin` | View marketplace summary and recent orders | Admin |
+| `/admin/users` | Search accounts and review roles and activity | Admin |
+| `/admin/products` | Search listings and pause or clear administrator pauses | Admin |
 | `/farmfresh-demo` | Open the separate interactive UI prototype | Public demo |
 
 ## Data model
@@ -271,7 +276,7 @@ The marketplace's main records are:
 - **User:** login identity and assigned role.
 - **Product:** seller, category, listing details, integer UGX price, stock,
   low-stock threshold, optional expiry date, unit, optional image path, and
-  active/inactive status.
+  active/inactive seller status plus administrator approval.
 - **Order:** buyer, seller, unique order number, integer UGX total, notes,
   delivery address snapshot, fulfillment and delivery status, timestamps, and
   estimated arrival.

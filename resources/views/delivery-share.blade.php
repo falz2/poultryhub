@@ -7,13 +7,13 @@
     <meta name="referrer" content="no-referrer">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Delivery location sharing · PoultryHub</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/poultryhub-logo.jpg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/poultryhub-logo.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#FDF6E3] font-sans text-[#2B2B2B] antialiased">
     <main class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <a href="{{ route('marketplace.index') }}" class="inline-flex min-h-12 items-center gap-3 font-extrabold text-[#315D3E]">
-            <img src="{{ asset('images/poultryhub-logo.jpg') }}" alt="" class="h-10 w-9 rounded-lg object-contain">
+            <img src="{{ asset('images/poultryhub-logo.svg') }}" alt="" class="h-10 w-10 rounded-xl object-contain">
             PoultryHub
         </a>
         <section class="mt-5 rounded-[14px] border border-[#e8dfcf] bg-white p-5 shadow-[0_6px_20px_rgba(91,74,50,0.06)] sm:p-7">

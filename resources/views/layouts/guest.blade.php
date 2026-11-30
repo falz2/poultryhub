@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>PoultryHub</title>
-        <link rel="icon" type="image/jpeg" href="{{ asset('images/poultryhub-logo.jpg') }}">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/poultryhub-logo.svg') }}">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="bg-[#FDF6E3] font-sans text-[#34362f] antialiased">
+    <body class="guest-page bg-[#FDF6E3] font-sans text-[#34362f] antialiased">
         <div>
             {{ $slot }}
         </div>

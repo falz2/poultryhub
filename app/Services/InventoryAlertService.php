@@ -11,7 +11,7 @@ class InventoryAlertService
     public function notifyFor(Product $product): void
     {
         $seller = $product->seller;
-        if (! $seller || $product->status !== 'active') {
+        if (! $seller || $product->status !== 'active' || ! $product->admin_approved) {
             return;
         }
 

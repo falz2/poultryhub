@@ -23,6 +23,7 @@ class Product extends Model
         'unit',
         'image_path',
         'status',
+        'admin_approved',
     ];
 
     protected function casts(): array
@@ -32,6 +33,7 @@ class Product extends Model
             'quantity' => 'integer',
             'low_stock_threshold' => 'integer',
             'expires_at' => 'date',
+            'admin_approved' => 'boolean',
         ];
     }
 

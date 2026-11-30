@@ -13,6 +13,7 @@ class MarketplaceController extends Controller
     {
         $products = Product::with('seller')
             ->where('status', 'active')
+            ->where('admin_approved', true)
             ->where('quantity', '>', 0)
             ->where(fn ($query) => $query->whereNull('expires_at')->orWhereDate('expires_at', '>=', today()))
             ->withAvg('reviews', 'rating')
@@ -38,7 +39,7 @@ class MarketplaceController extends Controller
 
     public function show(Request $request, Product $product): View
     {
-        abort_unless($product->status === 'active' && ! $product->isExpired(), 404);
+        abort_unless($product->status === 'active' && $product->admin_approved && ! $product->isExpired(), 404);
         $product->load(['seller', 'reviews.buyer']);
         $product->loadAvg('reviews', 'rating')->loadCount('reviews');
 
